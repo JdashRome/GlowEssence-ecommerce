@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login Form</title>
+
+<style>
+body {font-family: Arial, Helvetica, sans-serif;}
+form {border: 3px solid #f1f1f1; max-width: 400px; margin: auto;}
+
+input[type=text], input[type=password] {
+  width: 100%;
+  padding: 12px 20px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+button {
+  background-color: #e780ab;
+  color: white;
+  padding: 14px 20px;
+  margin: 8px 0;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+button:disabled {
+  background-color: #ccc6c6;
+  cursor: not-allowed;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+.cancelbtn {
+  background-color: #be0e0e9d;
+}
+
+.container {
+  padding: 16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2 style="text-align:center;">Login Form</h2>
+
+<form onsubmit="return validateLogin()">
+  <div class="container">
+    <label><b>Username</b></label>
+    <input type="text" id="username" placeholder="Enter Username" required>
+
+    <label><b>Password</b></label>
+    <input type="password" id="password" placeholder="Enter Password" required>
+
+    <!-- LOGIN BUTTON -->
+    <button type="submit" id="loginBtn" disabled>Login</button>
+
+    <p id="error" style="color:red;"></p>
+  </div>
+
+  <div class="container" style="background-color:#f1f1f1">
+    <button type="button" class="cancelbtn" onclick="goHome()">Cancel</button>
+  </div>
+</form>
+
+<script>
+// Enable button only when both fields have input
+const username = document.getElementById("username");
+const password = document.getElementById("password");
+const loginBtn = document.getElementById("loginBtn");
+
+function checkInputs() {
+  if (username.value.trim() !== "" && password.value.trim() !== "") {
+    loginBtn.disabled = false;
+  } else {
+    loginBtn.disabled = true;
+  }
+}
+
+username.addEventListener("input", checkInputs);
+password.addEventListener("input", checkInputs);
+
+// Validate before redirect
+function validateLogin() {
+  const user = username.value;
+  const pass = password.value;
+
+  // Example validation (you can change this)
+  if (user === "pogiako" && pass === "676767") {
+    window.location.href = "index.html";
+    return false; // prevent form reload
+  } else {
+    document.getElementById("error").innerText = "Invalid username or password";
+    return false;
+  }
+}
+
+// Cancel button
+function goHome() {
+  window.location.href = "main.html";
+}
+</script>
+
+</body>
+</html>
