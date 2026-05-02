@@ -12,21 +12,29 @@
   <link rel="stylesheet" href="cart.css">
   <link rel="stylesheet" href="orders.css">
   <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="main.css">
 </head>
 <body>
-
+<!-- LOGIN REQUIRED DIALOG -->
+<div id="dialog" class="dialog">
+  <div class="dialog-box">
+    <h3>Login Required</h3>
+    <p id="dialog-message">You need to login first</p>
+    <button onclick="closeDialog()">OK</button>
+  </div>
+</div>
 <!-- ══ NAVIGATION ══ -->
 <nav>
   <div class="logo" onclick="showPage('home')">
     <div class="logo-circle">G</div>
     <span class="logo-text">Glowessence</span>
   </div>
-  <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
-  <a onclick="showPage('products')" id="nav-products">Product</a>
-  <a onclick="showPage('orders')" id="nav-orders">Orders</a>
-  <a onclick="showPage('cart')" id="nav-cart">Cart</a>
-  <a onclick="showPage('about')" id="nav-about">About Us</a>
-
+        <a href="#" onclick="showPage('home')">Home</a>
+<a href="#" onclick="navGuard('products')">Product</a>
+<a href="#" onclick="navGuard('orders')">Orders</a>
+<a href="#" onclick="navGuard('cart')">Cart</a>
+<a href="#" onclick="navGuard('about')">About us</a>
+<a href="login.html">Login</a>
 </nav>
 
 <!-- ══ TOAST NOTIFICATION ══ -->
@@ -91,173 +99,6 @@
   </footer>
 </div>
 
-<!-- ══ PAGE: PRODUCTS ══ -->
-<!-- Source: pages/products.html -->
-<div class="page" id="page-products">
-  <section class="section">
-    <h2 class="section-title">Our Products</h2>
-    <p class="section-sub">Skincare essentials</p>
-    <div class="products-grid" id="all-products"></div>
-  </section>
-</div>
-
-<!-- ══ PAGE: PRODUCT DETAIL ══ -->
-<!-- Source: pages/products.html -->
-<div class="page" id="page-detail">
-  <div class="product-detail">
-    <button class="back-btn" onclick="goBackFromDetail()">← Back</button>
-    <div class="product-detail-inner">
-      <div class="product-detail-img" id="detail-img">🧴</div>
-      <div class="product-detail-info">
-        <h2 id="detail-name"></h2>
-        <div class="stars" id="detail-stars"></div>
-        <div style="font-size:12px;color:#aaa;" id="detail-ratings-sold"></div>
-        <div class="price-row">
-          <span class="price-big" id="detail-price"></span>
-          <span class="price-orig" id="detail-orig"></span>
-        </div>
-        <div class="guarantee">✓ Guaranteed to get within 3–5 business days</div>
-        <div class="qty-row">
-          <span>Quantity</span>
-          <div class="qty-ctrl">
-            <button onclick="changeQty(-1)">−</button>
-            <input type="number" id="qty-input" value="1" min="1">
-            <button onclick="changeQty(1)">+</button>
-          </div>
-        </div>
-        <div class="detail-actions">
-          <button class="btn btn-outline" onclick="addToCart()">ADD TO CART</button>
-          <button class="btn btn-pink" onclick="buyNow()">BUY NOW</button>
-        </div>
-        <div class="share-row">
-          <span>SHARE</span>
-          <span class="share-icon">f</span>
-          <span class="share-icon">&#9675;</span>
-          <span class="share-icon">&#128279;</span>
-        </div>
-      </div>
-    </div>
-    <div class="product-desc-section">
-      <h3>Product Description</h3>
-      <p id="detail-desc"></p>
-    </div>
-    <div class="ratings-section product-desc-section" style="margin-top:24px;">
-      <h3>Product Ratings</h3>
-      <div class="rating-overview">
-        <div class="rating-big" id="detail-rating-num"></div>
-        <div>
-          <div class="rating-stars" id="detail-rating-stars"></div>
-          <div style="font-size:12px;color:#aaa;">out of 5</div>
-        </div>
-      </div>
-      <div id="reviews-container"></div>
-      <div class="pagination">
-        <button class="page-btn">‹</button>
-        <button class="page-btn active">1</button>
-        <button class="page-btn">2</button>
-        <button class="page-btn">3</button>
-        <button class="page-btn">4</button>
-        <button class="page-btn">5</button>
-        <button class="page-btn">›</button>
-      </div>
-    </div>
-    <div class="also-like">
-      <h2 class="section-title" style="text-align:left;font-size:24px;margin-bottom:8px;">You May Also Like:</h2>
-      <div class="products-grid" id="also-like-products" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ PAGE: CART ══ -->
-<!-- Source: pages/cart.html -->
-<div class="page" id="page-cart">
-  <div class="cart-container">
-    <h2 class="cart-title">Shopping Cart</h2>
-    <div id="cart-items-container" class="cart-items"></div>
-    <div id="cart-footer" class="cart-footer" style="display:none;">
-      <div class="select-all-row">
-        <input type="checkbox" id="select-all" onchange="selectAll(this)">
-        <label for="select-all">Select All (<span id="cart-count">0</span>)</label>
-      </div>
-      <div class="cart-total">
-        Total Item (<span id="selected-count">0</span>) &nbsp;
-        <strong id="cart-total-price">₱0</strong>
-      </div>
-      <button class="checkout-btn" onclick="checkout()">CHECKOUT</button>
-    </div>
-    <div class="also-like" style="margin-top:40px;">
-      <h2 class="section-title" style="text-align:left;font-size:24px;margin-bottom:8px;">You May Also Like:</h2>
-      <div class="products-grid" id="cart-also-like" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ PAGE: ORDERS ══ -->
-<!-- Source: pages/orders.html -->
-<div class="page" id="page-orders">
-  <div class="orders-container">
-    <h2 class="section-title" style="margin-bottom:32px;">My Orders</h2>
-    <div id="orders-container"></div>
-    <div class="also-like" style="margin-top:40px;">
-      <h2 class="section-title" style="text-align:left;font-size:24px;margin-bottom:8px;">You May Also Like:</h2>
-      <div class="products-grid" id="orders-also-like" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr));"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ PAGE: ABOUT US ══ -->
-<!-- Source: pages/about.html -->
-<div class="page" id="page-about">
-  <div class="about-hero">
-    <div class="about-hero-content">
-      <h2>Our Team</h2>
-      <p>A collective of designers, analysts, and developers united by a commitment to building beautiful, functional skincare experiences.</p>
-    </div>
-  </div>
-  <div class="team-section">
-    <h2 class="section-title">Meet the People Behind Glowessence</h2>
-    <div class="team-grid" id="team-grid"></div>
-  </div>
-</div>
-
-<!-- ══ PAGE: PROFILE ══ -->
-<!-- Source: pages/about.html -->
-<div class="page" id="page-profile">
-  <div class="profile-container">
-    <button class="back-btn" onclick="showPage('about')">← Back to Team</button>
-    <div class="profile-card">
-      <div class="profile-header">
-
-  <div class="profile-avatar" id="profile-avatar"></div>
-
-  <div class="profile-info-text">
-    <h2 id="profile-name"></h2>
-
-    <div class="role" id="profile-role"></div>
-
-    <p class="profile-bio" id="profile-bio"></p>
-
-    <div class="expertise-label">Expertise</div>
-    <div class="expertise-tags" id="profile-tags"></div>
-
-    <div class="role-in-project">
-      <div class="expertise-label">Role in the Project</div>
-      <p id="profile-project-role"></p>
-    </div>
-
-  </div>
-
-</div>
-    <div class="other-members-section">
-      
-      <h3>Other Team Members</h3>
-      <div class="other-members-grid" id="other-members"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ══ JAVASCRIPT ══ -->
-<script src="app.js"></script>
-
+<script src="main.js"></script>
 </body>
 </html>
